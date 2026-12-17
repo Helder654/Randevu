@@ -23,6 +23,10 @@
 - [x] CI com GitHub Actions
 - [x] Documentação e README atualizados
 
+## ▶️ Próximo passo
+
+Fase 2 - Arquitetura. Os commits estão detalhados no fim do [diário](diario.md#próximo-passo-fase-2---arquitetura).
+
 ## Próximas fases
 
 - [ ] **Fase 2 - Arquitetura:** classe `Rect` própria, renderers separados da lógica, `SceneManager` e input por ações
