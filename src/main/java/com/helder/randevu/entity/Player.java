@@ -35,7 +35,7 @@ public class Player extends Entity {
         this.collisionOffsetY = 40;
         this.collisionWidth = 32;
         this.collisionHeight = 20;
-        this.direction = "down";
+        this.direction = Direction.DOWN;
 
         loadImages();
     }
@@ -54,7 +54,7 @@ public class Player extends Entity {
         boolean moving = false;
 
         if (keyHandler.upPressed) {
-            direction = "up";
+            direction = Direction.UP;
             if (collisionChecker.canMove(this, x, y - speed, worldWidth, worldHeight, obstacles)) {
                 y -= speed;
             }
@@ -62,7 +62,7 @@ public class Player extends Entity {
         }
 
         if (keyHandler.downPressed) {
-            direction = "down";
+            direction = Direction.DOWN;
             if (collisionChecker.canMove(this, x, y + speed, worldWidth, worldHeight, obstacles)) {
                 y += speed;
             }
@@ -70,7 +70,7 @@ public class Player extends Entity {
         }
 
         if (keyHandler.leftPressed) {
-            direction = "left";
+            direction = Direction.LEFT;
             if (collisionChecker.canMove(this, x - speed, y, worldWidth, worldHeight, obstacles)) {
                 x -= speed;
             }
@@ -78,7 +78,7 @@ public class Player extends Entity {
         }
 
         if (keyHandler.rightPressed) {
-            direction = "right";
+            direction = Direction.RIGHT;
             if (collisionChecker.canMove(this, x + speed, y, worldWidth, worldHeight, obstacles)) {
                 x += speed;
             }
@@ -104,36 +104,23 @@ public class Player extends Entity {
     }
 
     public void draw(Graphics2D g2) {
-        BufferedImage imageToDraw = null;
-
-        switch (direction) {
-            case "up":
-                imageToDraw = upImages[spriteNum];
-                break;
-
-            case "down":
-                imageToDraw = downImages[spriteNum];
-                break;
-
-            case "left":
-                imageToDraw = leftImages[spriteNum];
-                break;
-
-            case "right":
-                imageToDraw = rightImages[spriteNum];
-                break;
-        }
+        BufferedImage imageToDraw = switch (direction) {
+            case UP -> upImages[spriteNum];
+            case DOWN -> downImages[spriteNum];
+            case LEFT -> leftImages[spriteNum];
+            case RIGHT -> rightImages[spriteNum];
+        };
 
         if (imageToDraw != null) {
             g2.drawImage(imageToDraw, x, y, width, height, null);
         } else {
             g2.setColor(Color.WHITE);
             g2.fillRect(x, y, width, height);
-            g2.drawString(direction, x, y - 5);
+            g2.drawString(direction.name(), x, y - 5);
         }
     }
 
-    public String getDirection() {
+    public Direction getDirection() {
         return direction;
     }
 }
