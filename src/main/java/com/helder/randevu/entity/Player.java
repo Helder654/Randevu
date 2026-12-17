@@ -1,17 +1,17 @@
 package com.helder.randevu.entity;
 
+import com.helder.randevu.asset.ImageLoader;
 import com.helder.randevu.collision.CollisionChecker;
 import com.helder.randevu.input.KeyHandler;
 
-import javax.imageio.ImageIO;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
 import java.util.List;
 
 public class Player extends Entity {
+
+    private static final String SPRITE_FOLDER = "/sprites/player/";
 
     private KeyHandler keyHandler;
 
@@ -42,20 +42,10 @@ public class Player extends Entity {
 
     private void loadImages() {
         for (int i = 0; i < 7; i++) {
-            downImages[i] = loadImage("src/main/resources/sprites/player/South/south" + (i + 1) + ".png");
-            upImages[i] = loadImage("src/main/resources/sprites/player/North/north" + (i + 1) + ".png");
-            leftImages[i] = loadImage("src/main/resources/sprites/player/West/west" + (i + 1) + ".png");
-            rightImages[i] = loadImage("src/main/resources/sprites/player/East/east" + (i + 1) + ".png");
-        }
-    }
-
-    private BufferedImage loadImage(String path) {
-        try {
-            return ImageIO.read(new File(path));
-        } catch (IOException e) {
-            System.out.println("Erro ao carregar imagem: " + path);
-            e.printStackTrace();
-            return null;
+            downImages[i] = ImageLoader.load(SPRITE_FOLDER + "South/South" + (i + 1) + ".png");
+            upImages[i] = ImageLoader.load(SPRITE_FOLDER + "North/North" + (i + 1) + ".png");
+            leftImages[i] = ImageLoader.load(SPRITE_FOLDER + "West/West" + (i + 1) + ".png");
+            rightImages[i] = ImageLoader.load(SPRITE_FOLDER + "East/East" + (i + 1) + ".png");
         }
     }
 
