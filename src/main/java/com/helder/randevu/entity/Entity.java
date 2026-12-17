@@ -14,7 +14,7 @@ public class Entity {
     protected int collisionWidth;
     protected int collisionHeight;
 
-    protected String direction;
+    protected Direction direction;
 
     protected BufferedImage downImage;
     protected BufferedImage upImage;

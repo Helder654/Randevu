@@ -33,15 +33,11 @@ public class InteractionChecker {
         int width = player.getCollisionWidth();
         int height = player.getCollisionHeight();
 
-        switch (player.getDirection()) {
-            case "up":
-                return new Rectangle(x, y - INTERACTION_DISTANCE, width, INTERACTION_DISTANCE);
-            case "left":
-                return new Rectangle(x - INTERACTION_DISTANCE, y, INTERACTION_DISTANCE, height);
-            case "right":
-                return new Rectangle(x + width, y, INTERACTION_DISTANCE, height);
-            default:
-                return new Rectangle(x, y + height, width, INTERACTION_DISTANCE);
-        }
+        return switch (player.getDirection()) {
+            case UP -> new Rectangle(x, y - INTERACTION_DISTANCE, width, INTERACTION_DISTANCE);
+            case DOWN -> new Rectangle(x, y + height, width, INTERACTION_DISTANCE);
+            case LEFT -> new Rectangle(x - INTERACTION_DISTANCE, y, INTERACTION_DISTANCE, height);
+            case RIGHT -> new Rectangle(x + width, y, INTERACTION_DISTANCE, height);
+        };
     }
 }

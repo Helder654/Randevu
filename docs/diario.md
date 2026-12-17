@@ -130,18 +130,66 @@ O carregamento de imagens atualmente usa `File`, pois o projeto ainda está em u
 
 ### Screenshot
 
-![Player sprite](screenshots/player-sprite.png)
+![Player sprite](screenshots/randevu-player-sprite.png)
 
 ---
 
-## Próximos estudos
+## Registro 06 - Animação, câmera, colisão, NPCs e inventário
 
-Os próximos passos planejados são:
+Nesta etapa, o protótipo passou a ter cara de jogo.
 
-- melhorar o carregamento de recursos;
-- criar animação de caminhada;
-- separar tamanho visual do player e área de colisão;
-- iniciar sistema de tiles/mapa;
-- implementar colisão com cenário;
-- criar NPC inicial;
-- criar sistema simples de diálogo.
+### O que foi feito
+
+- Animação de caminhada com 7 quadros por direção;
+- Mundo de 1600x1200, maior que a tela, com uma `Camera` que segue o jogador sem passar das bordas;
+- Caixa de colisão separada do sprite (só nos pés), o que permite "andar atrás" de objetos;
+- Paredes (`Wall`) e NPCs como obstáculos sólidos (`CollisionChecker`);
+- NPCs com diálogo, abertos com a tecla E quando o jogador está de frente para eles (`InteractionChecker`);
+- Inventário aberto com a tecla I.
+
+---
+
+## Registro 07 - Fase 1: base do projeto
+
+Nesta etapa, nenhuma funcionalidade nova entrou no jogo. O foco foi deixar o projeto profissional e seguro para crescer. Cada item virou um commit pequeno, para o histórico ficar fácil de ler e de desfazer.
+
+### O que foi feito
+
+- `.gitignore` e `LICENSE` (MIT) com os nomes corretos, porque antes terminavam em `.txt` e o GitHub os ignorava;
+- Pasta de rascunhos da Juru retirada do repositório e personagem documentada no `game-design.md`;
+- **Maven** com **Maven Wrapper**: `./mvnw package` gera um jar executável sem instalar o Maven;
+- Sprites carregados pelo **classpath** (`ImageLoader`), funcionando em qualquer pasta e no Linux;
+- **Game loop** dormindo entre os quadros: o uso de CPU caiu de ~108% para ~32% de um núcleo. A janela passou a usar `pack()` e mostra os 800x600 inteiros;
+- Direção como `enum Direction`, com `switch` que não compila se faltar um caso;
+- **11 testes** com JUnit 6 para a colisão e a interação;
+- **CI** no GitHub Actions rodando build e testes a cada push e pull request;
+- README, roadmap e `game-design.md` atualizados.
+
+### Aprendizados
+
+- `new File("src/main/resources/...")` só funciona se o jogo for aberto da pasta do projeto. Dentro de um jar, o certo é `getResourceAsStream`.
+- O Windows não diferencia maiúsculas de minúsculas em nomes de arquivo, mas o Linux e o jar diferenciam: `south1.png` e `South1.png` são arquivos diferentes.
+- Um loop sem `sleep` consome um núcleo inteiro mesmo sem fazer nada.
+- `setSize` no `JFrame` conta a barra de título. `pack()` ajusta a janela ao tamanho do painel.
+- Um teste só vale se falha quando o código está errado. Trocar `LEFT` por `RIGHT` de propósito fez 2 testes falharem.
+
+---
+
+## Próximo passo: Fase 2 - Arquitetura
+
+Objetivo: separar a **lógica** do jogo da **parte visual (Swing)**. Isso deixa o código mais fácil de testar e é o que vai permitir portar o jogo para o PS2, onde não existe `java.awt`.
+
+Antes de começar:
+
+- Conferir se o CI passou no pull request da fase 1 e fazer o merge na `main`.
+- Criar a branch `refactor/fase-2-arquitetura` a partir da `main` atualizada.
+
+Commits planejados, nesta ordem:
+
+1. `refactor(collision): add own Rect class`: um `record Rect(x, y, width, height)` com `intersects`, no lugar do `java.awt.Rectangle` no `CollisionChecker` e no `InteractionChecker`. Os testes atuais precisam continuar passando sem mudança de lógica.
+2. `refactor(entity): add collision bounds to Entity`: um método `getCollisionBounds()` para não repetir a conta `x + collisionOffsetX...` em três lugares. Remover também os campos sem uso `downImage`, `upImage`, `leftImage` e `rightImage` do `Entity`.
+3. `refactor(render): move drawing out of entities`: `PlayerRenderer`, `NpcRenderer` e `WallRenderer`. As entidades deixam de importar `Graphics2D` e `Color`, e os sprites passam a ser carregados no renderer.
+4. `refactor(input): map keys to game actions`: um `enum Action` (`UP`, `DOWN`, `LEFT`, `RIGHT`, `CONFIRM`, `MENU`). O jogo passa a perguntar "a ação CONFIRM foi apertada?", e não "a tecla E foi apertada?". No PS2, o `CONFIRM` vira o botão X. Os campos públicos do `KeyHandler` viram privados.
+5. `feat(core): add SceneManager with title and world scenes`: uma interface `Scene` (`update`, `draw`), com uma `WorldScene` (o que o `GamePanel` faz hoje) e uma `TitleScene` simples ("Aperte Enter").
+
+Ao final da fase 2, nada muda visualmente além da tela de título, mas nenhuma classe de lógica deve importar `java.awt` ou `javax.swing`.

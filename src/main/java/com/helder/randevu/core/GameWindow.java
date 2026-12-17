@@ -8,7 +8,7 @@ public class GameWindow extends JFrame {
         this.add(panel);
         this.setTitle("Randevu");
         this.setResizable(false);
-        this.setSize(800, 600);
+        this.pack();
         this.setLocationRelativeTo(null);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setVisible(true);

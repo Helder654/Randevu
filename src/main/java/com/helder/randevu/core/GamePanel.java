@@ -24,6 +24,8 @@ public class GamePanel extends JPanel implements Runnable {
     public static final int SCREEN_HEIGHT = 600;
     public static final int WORLD_WIDTH = 1600;
     public static final int WORLD_HEIGHT = 1200;
+    private static final int FPS = 60;
+    private static final long FRAME_INTERVAL_NANOS = 1_000_000_000L / FPS;
     
     private Thread gameThread;
     private boolean running;
@@ -78,22 +80,29 @@ public class GamePanel extends JPanel implements Runnable {
 
     @Override
     public void run() {
-        double drawInterval = 1_000_000_000 / 60.0;
-        long lastTime = System.nanoTime();
-        double delta = 0.0;
+        long nextFrameTime = System.nanoTime() + FRAME_INTERVAL_NANOS;
 
         while (running) {
+            update();
+            repaint();
 
-            long currentTime = System.nanoTime();
-            long elapsedTime = currentTime - lastTime;
-            delta += elapsedTime / drawInterval;
-            if (delta >= 1) {
-                update();
-                repaint();
-                delta--;
+            long remainingNanos = nextFrameTime - System.nanoTime();
+            if (remainingNanos > 0) {
+                sleep(remainingNanos);
+                nextFrameTime += FRAME_INTERVAL_NANOS;
+            } else {
+                // Atrasou (ex.: janela arrastada): recomeca a contagem em vez de acelerar o jogo.
+                nextFrameTime = System.nanoTime() + FRAME_INTERVAL_NANOS;
             }
-            lastTime = currentTime;
+        }
+    }
 
+    private void sleep(long nanos) {
+        try {
+            Thread.sleep(nanos / 1_000_000, (int) (nanos % 1_000_000));
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            running = false;
         }
     }
 
