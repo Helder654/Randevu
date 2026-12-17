@@ -1,48 +1,78 @@
 # 🎮 Randevu — Jogo 2D em Java
 
-Randevu é um jogo 2D desenvolvido em Java utilizando Swing.
+[![Build](https://github.com/Helder654/Randevu/actions/workflows/build.yml/badge.svg)](https://github.com/Helder654/Randevu/actions/workflows/build.yml)
 
-O projeto está sendo construído com foco em aprendizado, aplicando conceitos de Programação Orientada a Objetos, arquitetura de software, desenvolvimento de jogos e boas práticas de programação.
+Randevu é um jogo 2D de visão de cima, feito em Java com Swing. Juru e Huru foram separados e precisam se reencontrar, atravessando cidades, minigames e desafios com a ajuda de pets.
 
-Todo o desenvolvimento é realizado de forma incremental, priorizando o entendimento dos conceitos antes da implementação das funcionalidades.
+O projeto é construído com foco em aprendizado: Programação Orientada a Objetos, arquitetura de software, desenvolvimento de jogos e boas práticas, sempre de forma incremental e documentada.
+
+![Randevu rodando](docs/screenshots/randevu-gameplay.png)
 
 ---
 
-# Objetivos
+# Como rodar
 
-- Aprender desenvolvimento de jogos em Java.
-- Praticar Programação Orientada a Objetos.
-- Aplicar boas práticas de arquitetura.
-- Utilizar Git e GitHub profissionalmente.
-- Construir um projeto para portfólio.
+Requisito: **Java 21**. Não é preciso instalar o Maven: o projeto usa o Maven Wrapper.
+
+```bash
+# Linux / macOS / Git Bash
+./mvnw package
+java -jar target/randevu-0.1.0-SNAPSHOT.jar
+```
+
+```powershell
+# Windows (PowerShell)
+.\mvnw.cmd package
+java -jar target\randevu-0.1.0-SNAPSHOT.jar
+```
+
+Para rodar só os testes: `./mvnw test`.
+
+## Controles
+
+| Tecla | Ação |
+|---|---|
+| W A S D | Andar |
+| E | Conversar com NPC / fechar diálogo |
+| I | Abrir / fechar inventário |
 
 ---
 
 # Tecnologias
 
-- Java
+- Java 21
 - Java Swing
-- Git
-- GitHub
+- Maven (com Maven Wrapper)
+- JUnit 6
+- GitHub Actions
 
 ---
 
-# Estrutura do Projeto
+# Estrutura do projeto
 
 ```
 Randevu
-│
+├── .github/workflows/   # CI: build e testes a cada push e pull request
 ├── docs/
-│   ├── arquitetura.md
-│   ├── diario.md
-│   └── roadmap.md
-│
+│   ├── game-design.md   # história, escopo, personagens e pets
+│   ├── diario.md        # diário de desenvolvimento
+│   ├── roadmap.md
+│   └── screenshots/
 ├── src/
-│   └── main/
-│       ├── java/
-│       └── resources/
-│
-├── README.md
+│   ├── main/
+│   │   ├── java/com/helder/randevu/
+│   │   │   ├── asset/        # carregamento de imagens
+│   │   │   ├── camera/       # câmera que segue o jogador
+│   │   │   ├── collision/    # colisão com o cenário
+│   │   │   ├── core/         # janela, painel e game loop
+│   │   │   ├── entity/       # Entity, Player, Npc, Wall, Direction
+│   │   │   ├── input/        # teclado
+│   │   │   ├── interaction/  # interação com NPCs
+│   │   │   ├── inventory/    # inventário e itens
+│   │   │   └── ui/           # diálogo e inventário na tela
+│   │   └── resources/sprites/
+│   └── test/java/            # testes de colisão e interação
+├── pom.xml
 └── LICENSE
 ```
 
@@ -52,89 +82,50 @@ Randevu
 
 ```
 Main
-│
-└── GameWindow
-        │
-        └── GamePanel
-                │
-                ├── Thread
-                ├── Game Loop
-                ├── Update
-                └── Renderização
+└── GameWindow (JFrame)
+    └── GamePanel (JPanel + game loop a 60 FPS)
+        ├── update(): input → Player → colisão → interação → câmera
+        └── paintComponent(): mundo (com câmera) → HUD → diálogo / inventário
 ```
 
 ---
 
-# Status do Projeto
+# Status
 
-## ✅ Concluído
+## ✅ Pronto
 
-- Estrutura inicial do projeto
-- Organização dos pacotes
-- Configuração da janela principal
-- Thread principal
-- Game Loop baseado em Delta Time
-- Sistema básico de renderização
-- Primeiro objeto desenhado na tela
-- Documentação do projeto
+- Janela, game loop a 60 FPS e renderização
+- Player com animação de caminhada em 4 direções
+- Mundo maior que a tela, com câmera seguindo o jogador
+- Colisão com paredes e NPCs (caixa de colisão nos pés)
+- NPCs com diálogo
+- Inventário
+- Build com Maven, testes automatizados e CI
 
-## 🚧 Em desenvolvimento
+## 🚧 Próximos passos
 
-- Classe Player
-- Entrada de teclado
-- Sistema de entidades
-- Sistema de Tiles
+- Arquitetura: lógica separada da renderização e cenas (título, mundo, minigame)
+- Mapa por tiles, lido de arquivo
+- v0.5: capítulo da Juru completo, com 1 cidade, 1 rota, 1 minigame e 1 pet
 
----
-
-# Roadmap
-
-- [x] Estrutura inicial
-- [x] GameWindow
-- [x] GamePanel
-- [x] Thread
-- [x] Game Loop
-- [x] Delta Time
-- [x] Renderização inicial
-- [ ] Player
-- [ ] Entrada de teclado
-- [ ] Colisão
-- [ ] Sistema de Tiles
-- [ ] NPCs
-- [ ] Inventário
+Detalhes em [docs/roadmap.md](docs/roadmap.md) e [docs/game-design.md](docs/game-design.md).
 
 ---
 
-# Filosofia do Projeto
+# Filosofia do projeto
 
-O objetivo deste projeto não é apenas produzir um jogo funcional.
+O objetivo não é só produzir um jogo funcional. Cada etapa é desenvolvida depois de estudar os conceitos necessários, para entender como as coisas funcionam por dentro antes de implementá-las.
 
-Cada etapa é desenvolvida após o estudo dos conceitos necessários, permitindo compreender o funcionamento interno das tecnologias utilizadas antes da implementação.
-
-Além do código, o projeto mantém documentação da arquitetura, decisões técnicas e evolução do desenvolvimento.
+Além do código, o projeto mantém a documentação das decisões técnicas e da evolução do desenvolvimento no [diário](docs/diario.md).
 
 ---
-## Status atual do desenvolvimento
-
-O projeto já possui uma estrutura inicial funcional com:
-
-- Janela principal do jogo criada com Java Swing;
-- Game loop com atualização e renderização;
-- Controle de movimento do jogador pelo teclado;
-- Classe base `Entity` para organizar personagens e futuras entidades;
-- Player com posição, velocidade, direção e limites de tela;
-- Carregamento de sprites direcionais para o personagem jogável.
-
-### Primeiro sprite do jogador
-
-O player já é renderizado em tela utilizando sprite em pixel art:
-
-![Player sprite](docs/screenshots/player-sprite.png)
---------------
 
 # Autor
 
 **Hélder Augusto Gonçalves Ferreira**
 
-GitHub:
-https://github.com/Helder654
+GitHub: https://github.com/Helder654
+
+# Licença
+
+[MIT](LICENSE)
