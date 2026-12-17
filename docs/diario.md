@@ -130,7 +130,7 @@ O carregamento de imagens atualmente usa `File`, pois o projeto ainda está em u
 
 ### Screenshot
 
-![Player sprite](screenshots/player-sprite.png)
+![Player sprite](screenshots/randevu-player-sprite.png)
 
 ---
 
